@@ -49,7 +49,7 @@ B format instructions hold 2 values: opcode and BR_address. BR_address holds a v
 #### CB (Conditional Branch format)
 
 | opcode | COND_BR_address | Rt |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | 31-24 | 23-5 | 4-0 |
 
 CB format instructions hold 3 values: opcode, COND_BR_address, and Rt. Rt is a register index. COND_BR_address is a value that represents the line of code to branch/jump to. The value in the Rt register can be used to evaluate conditions for things like CBZ or CBNZ, otherwise, the flags are used.
@@ -57,7 +57,7 @@ CB format instructions hold 3 values: opcode, COND_BR_address, and Rt. Rt is a r
 #### IM (Immediate Move format)
 
 | opcode | MOV_immediate | Rd |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | 31-21 | 20-5 | 4-0 |
 
 IM format instructions hold 3 values: opcode, MOV_immediate, and Rd. Rd is a register index. MOV_immediate is an immediate value that is 'moved' or stored within a register.
