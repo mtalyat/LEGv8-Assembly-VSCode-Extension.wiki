@@ -14,7 +14,7 @@ Instructions are set commands that the computer hardware will recognize. The CPU
 
 All instruction formats include `opcode` as their first value. Opcode resembles the code for the instruction being executed. The size of each opcode will vary with each format.
 
-#### R (Register format)
+**R (Register format)**
 
 | opcode | Rm | shamt | Rn | Rd |
 | --- | --- | --- | --- | --- |
@@ -22,7 +22,7 @@ All instruction formats include `opcode` as their first value. Opcode resembles 
 
 R format instructions hold 5 values: opcode, Rm, shamt, Rn and Rd. Rm, Rn, and Rd are all register indices. Shamt is short for shift amount, which is used for shift instructions such as LSL and LSR. 
 
-#### I (Immediate format)
+**I (Immediate format)**
 
 | opcode | ALU_immediate | Rn | Rd |
 | ----------- | ----- | ----- | ----- |
@@ -30,7 +30,7 @@ R format instructions hold 5 values: opcode, Rm, shamt, Rn and Rd. Rm, Rn, and R
 
 I format instructions hold 4 values: opcode, ALU_immediate, Rn and Rd. Rn and Rd are all register indices. ALU_immediate holds the raw number value that is to be used within the instruction.
 
-#### D (Data transfer format)
+**D (Data transfer format)**
 
 | opcode | DT_address | op | Rn | Rt |
 | --- | --- | --- | --- | --- |
@@ -38,7 +38,7 @@ I format instructions hold 4 values: opcode, ALU_immediate, Rn and Rd. Rn and Rd
 
 D format instructions hold 5 values: opcode, DT_address, op, Rn and Rt. Rn and Rt are all register indices. Op is a special value used in some situations, and DT_address is the offset in memory. D format is used with STUR or LDUR instructions. DT_address is typically used in combination with Rn, by using the value of a pointer stored in the Rn register, and adding DT_address to it to get the address in memory.
 
-#### B (Branch format)
+**B (Branch format)**
 
 | opcode | BR_address |
 | --- | --- |
@@ -46,7 +46,7 @@ D format instructions hold 5 values: opcode, DT_address, op, Rn and Rt. Rn and R
 
 B format instructions hold 2 values: opcode and BR_address. BR_address holds a value that represents the line of code to branch/jump to.
 
-#### CB (Conditional Branch format)
+**CB (Conditional Branch format)**
 
 | opcode | COND_BR_address | Rt |
 | --- | --- | --- |
@@ -54,7 +54,7 @@ B format instructions hold 2 values: opcode and BR_address. BR_address holds a v
 
 CB format instructions hold 3 values: opcode, COND_BR_address, and Rt. Rt is a register index. COND_BR_address is a value that represents the line of code to branch/jump to. The value in the Rt register can be used to evaluate conditions for things like CBZ or CBNZ, otherwise, the flags are used.
 
-#### IM (Immediate Move format)
+**IM (Immediate Move format)**
 
 | opcode | MOV_immediate | Rd |
 | --- | --- | --- |
@@ -148,3 +148,22 @@ These are instructions that are specific to this extension and may not be implem
 | YES          | DUMP                           | DUMP     | Displays all registers and memory in the output, and stops the program. | `DUMP // show all register values and memory at this point in time`                                           |
 | YES          | PRiNT                      | PRNT | Prints a string to the output.                   | `PRNT The value of X0 is {X0} // prints "The value of X0 is 5" to the output`                                                |
 | YES          | PRiNt Line                      | PRNL | Prints an empty line to the output.                   | `PRNL // prints an empty line to the output`                                               |
+
+## Procedures
+
+Procedures are the way to organize instructions within a file. A naive approach would be to consider them as functions- although similar, they are not quite the same. Procedures are used with branch instructions, which are used to jump around the code. This can be used with functions, as well as other things such as loops or conditionals.
+
+Procedures are not actual instructions themselves. Instead, they provide a reference for the assembler. That way, when a branch instruction is used, it can reference the procedure so it knows the line index that it needs to branch to. 
+
+The syntax for procedures is as follows.'
+
+**Declaring a procedure:**
+```
+procedure_name:
+```
+**Branching to a procedure:**
+```
+B procedure_name // branch to procedure_name
+
+CBNZ X0, procedure_name // if X0 != 0, branch to procedure_name
+```
