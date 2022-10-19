@@ -146,7 +146,8 @@ These are instructions that are specific to this extension and may not be implem
 | Implemented? | Name                           | Mnemonic | Definition                                       | Example                                                                                                    |
 | ------------ | ------------------------------ | -------- | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
 | YES          | DUMP                           | DUMP     | Displays all registers and memory in the output, and stops the program. | `DUMP // show all register values and memory at this point in time`                                           |
-| YES          | PRiNT                      | PRNT | Prints a string to the output.                   | `PRNT The value of X0 is {X0} // prints "The value of X0 is 5" to the output`                                                |
+| YES          | HALT program | HALT | Displays all registers and memory in the output, and stops the program. | `HALT // show all register values and memory at this point in time`                                           |
+| YES          | PRiNT                      | PRNT | Prints a string to the output.                   | `PRNT The value of X0 is {X0} // prints "The value of X0 is 5" to the output` or `PRNT X0 // prints 5 to the output` |
 | YES          | PRiNt Line                      | PRNL | Prints an empty line to the output.                   | `PRNL // prints an empty line to the output`                                               |
 
 ## Procedures
